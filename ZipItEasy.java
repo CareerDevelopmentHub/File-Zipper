@@ -8,16 +8,25 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 import java.util.Scanner;
 public class ZipItEasy {
+    private static String readPath(Scanner sc) {
+        String path = sc.nextLine().trim();
+        if (path.length() >= 2 && ((path.startsWith("\"") && path.endsWith("\""))
+                || (path.startsWith("'") && path.endsWith("'")))) {
+            return path.substring(1, path.length() - 1);
+        }
+        return path;
+    }
+
 	public static void main(String[] args) { 
 		Scanner sc=new Scanner(System.in);
-		System.out.println("Enter the location of zip file(remove quotation marks from the address):");
-        String EndZipFile = sc.next();
+		System.out.println("Enter the location of zip file:");
+        String EndZipFile = readPath(sc);
         System.out.println("Enter the number of files to zip");
-        int n=sc.nextInt();
+        int n = Integer.parseInt(sc.nextLine().trim());
         String[] filesToBeZipped = new String[n];
         for(int i=0;i<n;i++) {
-        	System.out.println("Enter the location of file(remove quotation marks from the address):");
-            filesToBeZipped[i] = sc.next();
+            System.out.println("Enter the location of file:");
+            filesToBeZipped[i] = readPath(sc);
         }
         try {
             FileOutputStream fos = new FileOutputStream(EndZipFile);
